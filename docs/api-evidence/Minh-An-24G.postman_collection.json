@@ -1,0 +1,178 @@
+{
+  "info": {
+    "name": "Minh An 24G - API danh mục, thương hiệu và sản phẩm",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Danh sách danh mục",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/categories"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON có khóa data\", () => pm.expect(pm.response.json()).to.have.property(\"data\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chi tiết danh mục",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/categories/phu-kien"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON có khóa data\", () => pm.expect(pm.response.json()).to.have.property(\"data\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Danh mục không tồn tại",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/categories/khong-co-that"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"JSON có thông báo lỗi\", () => pm.expect(pm.response.json()).to.have.property(\"message\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Danh sách thương hiệu",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/brands"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON có khóa data\", () => pm.expect(pm.response.json()).to.have.property(\"data\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sản phẩm trang 1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON có khóa data\", () => pm.expect(pm.response.json()).to.have.property(\"data\"));",
+              "pm.test(\"12 sản phẩm và đúng số trang\", () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.data).to.have.lengthOf(12);",
+              "  pm.expect(body.meta.current_page).to.eql(1);",
+              "  pm.expect(body.meta.per_page).to.eql(12);",
+              "  pm.expect(body).to.have.property(\"links\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sản phẩm trang 2",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/products?page=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON có khóa data\", () => pm.expect(pm.response.json()).to.have.property(\"data\"));",
+              "pm.test(\"12 sản phẩm và đúng số trang\", () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.data).to.have.lengthOf(12);",
+              "  pm.expect(body.meta.current_page).to.eql(2);",
+              "  pm.expect(body.meta.per_page).to.eql(12);",
+              "  pm.expect(body).to.have.property(\"links\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
