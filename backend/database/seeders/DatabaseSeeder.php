@@ -24,10 +24,40 @@ class DatabaseSeeder extends Seeder
                 'password' => Str::random(40),
             ]);
 
-            $category = Category::firstOrCreate(['name' => 'Phụ kiện'], [
+            $category = Category::firstOrCreate(['slug' => 'phu-kien'], [
+                'name' => 'Phụ kiện',
                 'description' => 'Phụ kiện điện thoại',
                 'image' => 'phu-kien.jpg',
+                'sort_order' => 20,
             ]);
+
+            Category::firstOrCreate(['slug' => 'dien-thoai'], [
+                'name' => 'Điện thoại',
+                'description' => 'Điện thoại di động',
+                'image' => 'dien-thoai.jpg',
+                'sort_order' => 10,
+            ]);
+
+            Category::firstOrCreate(['slug' => 'danh-muc-an'], [
+                'name' => 'Danh mục ẩn',
+                'description' => 'Danh mục chưa công bố',
+                'image' => 'danh-muc-an.jpg',
+                'status' => false,
+            ]);
+
+            foreach ([
+                ['sac-cap', 'Sạc - Cáp', 20, true],
+                ['tai-nghe', 'Tai nghe', 10, true],
+                ['phu-kien-noi-bo', 'Phụ kiện nội bộ', 5, false],
+            ] as [$slug, $name, $sortOrder, $status]) {
+                $category->children()->firstOrCreate(['slug' => $slug], [
+                    'name' => $name,
+                    'description' => $name,
+                    'image' => $slug.'.jpg',
+                    'sort_order' => $sortOrder,
+                    'status' => $status,
+                ]);
+            }
 
             $brand = Brand::firstOrCreate(['name' => 'Minh An'], [
                 'description' => 'Thương hiệu mẫu',
@@ -45,6 +75,26 @@ class DatabaseSeeder extends Seeder
                 'stock' => 9,
                 'image' => 'cap-usb-c.jpg',
             ]);
+
+            Brand::firstOrCreate(['name' => 'Thương hiệu nội bộ'], [
+                'description' => 'Thương hiệu chưa hiển thị',
+                'image' => 'thuong-hieu-noi-bo.jpg',
+                'status' => false,
+            ]);
+
+            foreach (range(2, 25) as $number) {
+                $category->products()->firstOrCreate([
+                    'name' => "Phụ kiện USB-C mẫu $number",
+                    'brand_id' => $brand->id,
+                ], [
+                    'description' => 'Sản phẩm dùng để kiểm tra phân trang',
+                    'price' => 100000 + $number * 1000,
+                    'discount' => 0,
+                    'discount_price' => 100000 + $number * 1000,
+                    'stock' => 10,
+                    'image' => 'cap-usb-c.jpg',
+                ]);
+            }
 
             $user->contacts()->firstOrCreate(['phone' => '0900000000'], [
                 'address' => 'Địa chỉ mẫu',
