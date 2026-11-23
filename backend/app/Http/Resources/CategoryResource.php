@@ -10,10 +10,20 @@ class CategoryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'slug' => $this->slug,
-            'children' => self::collection($this->whenLoaded('children')),
+            'id'          => $this->id,
+            'parent_id'   => $this->parent_id,
+            'name'        => $this->name,
+            'slug'        => $this->slug,
+            'description' => $this->description,
+            'image'       => $this->image,
+            'sort_order'  => $this->sort_order,
+            'status'      => $this->status,
+            'created_at'  => $this->created_at?->format('Y-m-d H:i:s'),
+            'updated_at'  => $this->updated_at?->format('Y-m-d H:i:s'),
+
+            // Chỉ xuất hiện khi controller đã nạp quan hệ bằng with()/load()
+            'parent'   => new CategoryResource($this->whenLoaded('parent')),
+            'children' => CategoryResource::collection($this->whenLoaded('children')),
         ];
     }
 }

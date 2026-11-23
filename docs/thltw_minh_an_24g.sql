@@ -27,7 +27,7 @@ SET time_zone = "+00:00";
 -- Cấu trúc bảng cho bảng `banner`
 --
 
-CREATE TABLE `banner` (
+CREATE TABLE `banners` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `title` varchar(255) NOT NULL,
   `image` varchar(255) NOT NULL,
@@ -41,7 +41,7 @@ CREATE TABLE `banner` (
 -- Đang đổ dữ liệu cho bảng `banner`
 --
 
-INSERT INTO `banner` (`id`, `title`, `image`, `link`, `status`, `start_date`, `end_date`) VALUES
+INSERT INTO `banners` (`id`, `title`, `image`, `link`, `status`, `start_date`, `end_date`) VALUES
 (1, 'Ưu đãi phụ kiện', 'uu-dai-phu-kien.jpg', '/san-pham', 'active', '2026-11-22 00:00:00', '2026-12-22 23:59:59');
 
 -- --------------------------------------------------------
