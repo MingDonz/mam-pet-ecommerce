@@ -9,23 +9,28 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class CategoryController extends Controller
 {
+    // GET /api/categories
     public function index(): AnonymousResourceCollection
     {
         $categories = Category::active()
             ->whereNull('parent_id')
-            ->with(['children' => fn ($query) => $query->active()->inDisplayOrder()])
-            ->inDisplayOrder()
+            ->with(['children' => fn ($q) => $q->active()->orderBy('sort_order')])
+            ->orderBy('sort_order')
             ->get();
 
         return CategoryResource::collection($categories);
     }
 
+    // GET /api/categories/{slug}
     public function show(string $slug): CategoryResource
     {
         $category = Category::active()
             ->where('slug', $slug)
-            ->with(['children' => fn ($query) => $query->active()->inDisplayOrder()])
-            ->firstOr(fn () => abort(404, 'Không tìm thấy danh mục.'));
+            ->with([
+                'parent',
+                'children' => fn ($q) => $q->active()->orderBy('sort_order'),
+            ])
+            ->firstOrFail();
 
         return new CategoryResource($category);
     }

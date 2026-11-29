@@ -13,7 +13,8 @@ class ProductController extends Controller
     {
         $products = Product::with(['category:id,name,slug', 'brand:id,name'])
             ->orderBy('id')
-            ->paginate(12);
+            ->paginate(12)
+            ->withQueryString();
 
         return ProductResource::collection($products);
     }

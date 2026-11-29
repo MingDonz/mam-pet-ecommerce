@@ -9,8 +9,24 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class BrandController extends Controller
 {
+    // GET /api/brands
     public function index(): AnonymousResourceCollection
     {
-        return BrandResource::collection(Brand::active()->orderBy('name')->orderBy('id')->get());
+        $brands = Brand::active()
+            ->orderBy('name')
+            ->orderBy('id')
+            ->get();
+
+        return BrandResource::collection($brands);
+    }
+
+    // GET /api/brands/{slug}
+    public function show(string $slug): BrandResource
+    {
+        $brand = Brand::active()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return new BrandResource($brand);
     }
 }
