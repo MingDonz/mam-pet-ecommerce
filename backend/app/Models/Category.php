@@ -2,23 +2,26 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
+#[Fillable(['parent_id', 'name', 'slug', 'description', 'image', 'sort_order', 'status'])]
 class Category extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'category';
 
-    public $timestamps = false;
-
     protected $fillable = [
+        'parent_id',
         'name',
+        'slug',
         'description',
         'image',
-        'parent_id',
-        'slug',
         'sort_order',
         'status',
     ];
@@ -26,30 +29,25 @@ class Category extends Model
     protected function casts(): array
     {
         return [
-            'parent_id' => 'integer',
+            'parent_id'  => 'integer',
             'sort_order' => 'integer',
-            'status' => 'boolean',
+            'status'     => 'integer',
         ];
     }
 
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(self::class, 'parent_id');
+        return $this->belongsTo(Category::class, 'parent_id');
     }
 
     public function children(): HasMany
     {
-        return $this->hasMany(self::class, 'parent_id');
+        return $this->hasMany(Category::class, 'parent_id');
     }
 
     public function scopeActive(Builder $query): void
     {
         $query->where('status', 1);
-    }
-
-    public function scopeInDisplayOrder(Builder $query): void
-    {
-        $query->orderBy('sort_order')->orderBy('id');
     }
 
     public function products(): HasMany

@@ -9,22 +9,23 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class BrandController extends Controller
 {
+    // GET /api/brands
     public function index(): AnonymousResourceCollection
     {
-        return BrandResource::collection(Brand::active()->orderBy('name')->orderBy('id')->get());
+        $brands = Brand::active()
+            ->orderBy('name')
+            ->orderBy('id')
+            ->get();
+
+        return BrandResource::collection($brands);
     }
 
-    public function show(string $identifier): BrandResource
+    // GET /api/brands/{slug}
+    public function show(string $slug): BrandResource
     {
         $brand = Brand::active()
-            ->where(function ($query) use ($identifier) {
-                if (is_numeric($identifier)) {
-                    $query->where('id', $identifier);
-                } else {
-                    $query->where('name', $identifier);
-                }
-            })
-            ->firstOr(fn () => abort(404, 'Không tìm thấy thương hiệu.'));
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return new BrandResource($brand);
     }

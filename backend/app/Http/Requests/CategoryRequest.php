@@ -2,16 +2,13 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+use App\Models\Category;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class CategoryRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
@@ -24,26 +21,19 @@ class CategoryRequest extends FormRequest
         ]);
     }
 
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
-        // Khi SỬA: route có {category} -> lấy id để bỏ qua chính nó
-        // Khi THÊM: không có {category} -> $id = null
         $id = $this->route('category')?->id;
+        $table = (new Category)->getTable();
 
         return [
-            'parent_id'   => ['nullable', 'integer', 'exists:categories,id', Rule::notIn([$id])],
+            'parent_id'   => ['nullable', 'integer', 'exists:' . $table . ',id', Rule::notIn([$id])],
             'name'        => ['required', 'string', 'max:150'],
             'slug'        => [
                 'required',
                 'string',
                 'max:170',
-                Rule::unique('categories', 'slug')->ignore($id)
+                Rule::unique($table, 'slug')->ignore($id),
             ],
             'description' => ['nullable', 'string'],
             'image'       => ['nullable', 'string', 'max:255'],
@@ -52,8 +42,6 @@ class CategoryRequest extends FormRequest
         ];
     }
 
-
-    // Thông báo lỗi tiếng Việt
     public function messages(): array
     {
         return [
