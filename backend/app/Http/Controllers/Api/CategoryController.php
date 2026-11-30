@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\CategoryResource;
+use App\Http\Resources\PublicCategoryResource;
 use App\Models\Category;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
@@ -18,20 +18,17 @@ class CategoryController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return CategoryResource::collection($categories);
+        return PublicCategoryResource::collection($categories);
     }
 
     // GET /api/categories/{slug}
-    public function show(string $slug): CategoryResource
+    public function show(string $slug): PublicCategoryResource
     {
         $category = Category::active()
             ->where('slug', $slug)
-            ->with([
-                'parent',
-                'children' => fn ($q) => $q->active()->orderBy('sort_order'),
-            ])
-            ->firstOrFail();
+            ->with(['children' => fn ($q) => $q->active()->orderBy('sort_order')])
+            ->firstOr(fn () => abort(404, 'Không tìm thấy danh mục.'));
 
-        return new CategoryResource($category);
+        return new PublicCategoryResource($category);
     }
 }

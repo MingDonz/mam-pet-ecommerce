@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\BrandResource;
+use App\Http\Resources\PublicBrandResource;
 use App\Models\Brand;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
@@ -17,7 +18,7 @@ class BrandController extends Controller
             ->orderBy('id')
             ->get();
 
-        return BrandResource::collection($brands);
+        return PublicBrandResource::collection($brands);
     }
 
     // GET /api/brands/{slug}
