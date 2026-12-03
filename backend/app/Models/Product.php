@@ -16,6 +16,8 @@ class Product extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'sku',
+        'status',
         'name',
         'category_id',
         'description',

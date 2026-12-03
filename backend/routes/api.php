@@ -3,11 +3,41 @@
 use App\Http\Controllers\Api\Admin\BrandController as AdminBrandController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Api\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BrandController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\Management\CatalogController;
+use App\Http\Controllers\Api\Management\DashboardController;
+use App\Http\Controllers\Api\Management\OrderController as SalesOrderController;
 use App\Http\Controllers\Api\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+
+Route::prefix('management')->middleware(['auth:sanctum', 'can:manage-sales'])->group(function () {
+    Route::get('/dashboard', DashboardController::class);
+    Route::get('/products', [CatalogController::class, 'products']);
+    Route::get('/products/trashed', [CatalogController::class, 'trashedProducts']);
+    Route::patch('/products/{id}/restore', [CatalogController::class, 'restoreProduct'])->whereNumber('id');
+    Route::delete('/products/{id}/force', [CatalogController::class, 'forceDeleteProduct'])->whereNumber('id');
+    Route::post('/products', [CatalogController::class, 'saveProduct']);
+    Route::get('/products/{id}', [CatalogController::class, 'product'])->whereNumber('id');
+    Route::put('/products/{id}', [CatalogController::class, 'saveProduct'])->whereNumber('id');
+    Route::delete('/products/{id}', [CatalogController::class, 'deleteProduct'])->whereNumber('id');
+    Route::get('/categories', [CatalogController::class, 'categories']);
+    Route::post('/categories', [CatalogController::class, 'saveCategory']);
+    Route::get('/categories/{id}', [CatalogController::class, 'category'])->whereNumber('id');
+    Route::put('/categories/{id}', [CatalogController::class, 'saveCategory'])->whereNumber('id');
+    Route::delete('/categories/{id}', [CatalogController::class, 'deleteCategory'])->whereNumber('id');
+    Route::get('/orders', [SalesOrderController::class, 'index']);
+    Route::get('/orders/{id}', [SalesOrderController::class, 'show'])->whereNumber('id');
+    Route::post('/orders', [SalesOrderController::class, 'store']);
+    Route::post('/orders/{id}/cancel', [SalesOrderController::class, 'cancel'])->whereNumber('id');
+    Route::post('/orders/{id}/pay', [SalesOrderController::class, 'pay'])->whereNumber('id');
+});
 
 Route::get('/user', function (Request $request) {
     return $request->user();

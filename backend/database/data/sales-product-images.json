@@ -1,0 +1,134 @@
+[
+  {
+    "sku": "HAT-KHO-1",
+    "previous_name": "Hạt khô cho chó #1",
+    "name": "Hạt Ganador Adult Cho Chó Trưởng Thành Vị Gà Quay",
+    "category": "Hạt khô",
+    "pet": "dog",
+    "image": "products/mam-pet/p001.webp",
+    "sourceUrl": "https://paddy.vn/products/ganador-ga-quay",
+    "imageSourceUrl": "https://fexafkqzpbzjcupvbfhe.supabase.co/storage/v1/object/public/product-images/products/c5c9fae4-68b3-4afe-9adb-5c94c7455444/4a93c239-82af-4e99-a221-27183430fe8d/h-t-ganador-adult-cho-ch-tr-ng-th-nh-v-g-quay-padd.jpg",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "HAT-KHO-2",
+    "previous_name": "Hạt khô cho mèo #2",
+    "name": "Thức Ăn Hạt Cho Mèo Trưởng Thành Nuôi Trong Nhà Royal Canin Indoor 27",
+    "category": "Hạt khô",
+    "pet": "cat",
+    "image": "products/mam-pet/p002.webp",
+    "sourceUrl": "https://paddy.vn/products/thuc-an-hat-cho-meo-truong-thanh-nuoi-trong-nha-royal-canin-indoor-27",
+    "imageSourceUrl": "https://fexafkqzpbzjcupvbfhe.supabase.co/storage/v1/object/public/product-images/collection-1793593516717-4-x1nnu3.jpg",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "HAT-KHO-3",
+    "previous_name": "Hạt khô cho chó #3",
+    "name": "Hạt Ganador Puppy Cho Chó Con Vị Sữa & DHA",
+    "category": "Hạt khô",
+    "pet": "dog",
+    "image": "products/mam-pet/p010.webp",
+    "sourceUrl": "https://paddy.vn/products/ganador-puppy-sua-dha",
+    "imageSourceUrl": "https://fexafkqzpbzjcupvbfhe.supabase.co/storage/v1/object/public/product-images/products/942da0d4-61a5-49eb-80cf-38b72676f681/c66c9b30-7004-45ab-8768-eedf98362664/h-t-ganador-puppy-cho-ch-con-v-s-a-dha-paddy-pet-s.jpg",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "HAT-KHO-4",
+    "previous_name": "Hạt khô cho mèo #4",
+    "name": "Thức Ăn Hạt Cho Mèo Sỏi Thận Royal Canin Urinary S/O",
+    "category": "Hạt khô",
+    "pet": "cat",
+    "image": "products/mam-pet/p011.webp",
+    "sourceUrl": "https://paddy.vn/products/thuc-an-cho-meo-royal-canin-urinary-so-meo",
+    "imageSourceUrl": "https://fexafkqzpbzjcupvbfhe.supabase.co/storage/v1/object/public/product-images/collection-1793595113311-9-pkzgu0.jpg",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "PATE-1",
+    "previous_name": "Pate cho chó #1",
+    "name": "Pate Cho Chó Pate Monge Nhiều Vị 100g (Nhập Khẩu Ý)",
+    "category": "Pate",
+    "pet": "dog",
+    "image": "products/mam-pet/p003.webp",
+    "sourceUrl": "https://paddy.vn/products/pate-monge-cho-nhieu-vi",
+    "imageSourceUrl": "https://fexafkqzpbzjcupvbfhe.supabase.co/storage/v1/object/public/product-images/products/b41dca0b-f1fc-4ecd-b2a5-13f711a54ef9/4b787f15-5b4f-48a2-8693-9ba76da78650/pate-cho-ch-pate-monge-nhi-u-v-100g-nh-p-kh-u-padd.jpg",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "PATE-2",
+    "previous_name": "Pate cho mèo #2",
+    "name": "Pate Cho Mèo Snappy Tom Gourmet Cá Ngừ & Trái Cây 70g",
+    "category": "Pate",
+    "pet": "cat",
+    "image": "products/mam-pet/p004.webp",
+    "sourceUrl": "https://paddy.vn/products/pate-cho-meo-snappy-tom-gourmers-ca-ngu-trai-cay-70g",
+    "imageSourceUrl": "https://fexafkqzpbzjcupvbfhe.supabase.co/storage/v1/object/public/product-images/collection-1782551056838-0-192wax.jpg",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "PATE-3",
+    "previous_name": "Pate cho chó #3",
+    "name": "Pate Cho Chó Hug Bổ Sung Chất Xơ 120g",
+    "category": "Pate",
+    "pet": "dog",
+    "image": "products/mam-pet/p030.webp",
+    "sourceUrl": "https://paddy.vn/products/pate-cho-hug-goi-120g",
+    "imageSourceUrl": "https://fexafkqzpbzjcupvbfhe.supabase.co/storage/v1/object/public/product-images/products/bc58ef4b-3fd6-4ecc-be3c-2fa5e6820fe9/c970d8a2-ad40-47d0-af69-4a4ba9f6c10e/pate-cho-ch-hug-b-sung-ch-t-x-120g-paddy-pet-shop.png",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "PATE-4",
+    "previous_name": "Pate cho mèo #4",
+    "name": "Pate Mèo Dạng Thạch Nekko Jelly 70g",
+    "category": "Pate",
+    "pet": "cat",
+    "image": "products/mam-pet/p013.webp",
+    "sourceUrl": "https://paddy.vn/products/pate-meo-nekko-jelly-70g",
+    "imageSourceUrl": "https://fexafkqzpbzjcupvbfhe.supabase.co/storage/v1/object/public/product-images/products/9103b436-90c3-4582-8892-c14d5230626d/838ac813-7dfb-4421-be50-43d3df008f5d/pate-m-o-d-ng-th-ch-nekko-jelly-70g-paddy-pet-shop.png",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "PHU-KIEN-THU-CUNG-1",
+    "previous_name": "Phụ kiện thú cưng cho chó #1",
+    "name": "Touchdog Dây dắt size L 20mm",
+    "category": "Phụ kiện thú cưng",
+    "pet": "dog",
+    "image": "products/mam-pet/p059.png",
+    "sourceUrl": "https://petthings.vn/products/touchdog-lead-sz-l-20mm",
+    "imageSourceUrl": "https://product.hstatic.net/1000217401/product/9535a3c13f1f40a59f77fa089843223c_16c1bd4fc1b04a5cb4b43f5f7f511d2f_grande.png",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "PHU-KIEN-THU-CUNG-2",
+    "previous_name": "Phụ kiện thú cưng cho mèo #2",
+    "name": "Vòng cổ thỏ bông 20-30cm",
+    "category": "Phụ kiện thú cưng",
+    "pet": "cat",
+    "image": "products/mam-pet/p065.jpg",
+    "sourceUrl": "https://petthings.vn/products/vong-co-tho-bong-20-30cm",
+    "imageSourceUrl": "https://product.hstatic.net/1000217401/product/5d00aa85ebd04609af07a16563814987_06c99a7d69f347518c608e3da707da23_grande.jpg",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "PHU-KIEN-THU-CUNG-3",
+    "previous_name": "Phụ kiện thú cưng cho chó #3",
+    "name": "Bộ dây dắt cho chó yếm đai ngực YouNice",
+    "category": "Phụ kiện thú cưng",
+    "pet": "dog",
+    "image": "products/mam-pet/p062.png",
+    "sourceUrl": "https://petthings.vn/products/bo-day-yem-younice",
+    "imageSourceUrl": "https://product.hstatic.net/1000217401/product/8_3176b46427bc4bf5822efab53df849ba_grande.png",
+    "sourceCheckedAt": "2026-11-06"
+  },
+  {
+    "sku": "PHU-KIEN-THU-CUNG-4",
+    "previous_name": "Phụ kiện thú cưng cho mèo #4",
+    "name": "Touchcat flowers 6mm * 20-33cm",
+    "category": "Phụ kiện thú cưng",
+    "pet": "cat",
+    "image": "products/mam-pet/p071.png",
+    "sourceUrl": "https://petthings.vn/products/touchcat-flowers-6mm-20-33cm",
+    "imageSourceUrl": "https://product.hstatic.net/1000217401/product/9f825cfed76442a7a8312158e6e78d2a_7a336da6ed8744d09170ab26712a5197_grande.png",
+    "sourceCheckedAt": "2026-11-06"
+  }
+]
