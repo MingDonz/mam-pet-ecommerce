@@ -1,59 +1,208 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Măm Pet — Backend Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API cho hệ thống quản lý bán hàng Măm Pet, dùng Laravel 12, PHP 8.2+, Laravel Sanctum 4 và MySQL. Web Admin trong thư mục `frontend/` gọi API này để quản lý danh mục, sản phẩm, tồn kho và đơn hàng.
 
-## About Laravel
+[Tổng quan dự án](../README.md) · [Hướng dẫn web Admin](../docs/ADMIN.md)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Cài đặt
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Các lệnh bên dưới chạy từ thư mục `backend/` bằng PowerShell. Cần Composer, PHP 8.2+ có PDO MySQL và Fileinfo, cùng MySQL đang hoạt động. Kiểm thử cần PDO SQLite.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Thiết lập lần đầu
 
-## Learning Laravel
+```powershell
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Với bản đã có cấu hình, sử dụng `.env` và APP_KEY hiện tại.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Tạo database qua phpMyAdmin hoặc MySQL client
 
-## Laravel Sponsors
+```sql
+CREATE DATABASE IF NOT EXISTS thltw_minh_an_24g
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Cập nhật các giá trị tương ứng trong `.env`
 
-### Premium Partners
+```dotenv
+APP_NAME="Mam Pet"
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=thltw_minh_an_24g
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Điền tài khoản MySQL theo cấu hình trên máy, rồi chạy
 
-## Contributing
+```powershell
+php artisan migrate
+php artisan db:seed --class=SalesDemoSeeder
+php artisan serve --host=127.0.0.1 --port=8000
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+API có địa chỉ gốc `http://127.0.0.1:8000/api`. Các lần mở lại chỉ cần bật MySQL và chạy `php artisan serve` với địa chỉ/cổng tương ứng.
 
-## Code of Conduct
+## Tài khoản và dữ liệu demo
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Email | Mật khẩu | Role |
+| --- | --- | --- |
+| `admin@mampet.test` | `Demo12345!` | admin |
+| `staff@mampet.test` | `Demo12345!` | staff |
 
-## Security Vulnerabilities
+`SalesDemoSeeder` tạo tài khoản, 3 danh mục và 12 sản phẩm mẫu, sau đó gọi `SalesProductImagesSeeder` để gắn ảnh. Dữ liệu này phục vụ demo học tập.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Chỉ cập nhật lại ảnh cho các SKU mẫu bằng
 
-## License
+```powershell
+php artisan db:seed --class=SalesProductImagesSeeder
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Cấu trúc mã nguồn
+
+```text
+app/
+├── Http/
+│   ├── Controllers/Api/
+│   │   ├── AuthController.php
+│   │   ├── Management/
+│   │   │   ├── CatalogController.php
+│   │   │   ├── OrderController.php
+│   │   │   └── DashboardController.php
+│   │   └── Admin/
+│   ├── Middleware/UseVietnamese.php
+│   ├── Requests/
+│   └── Resources/
+├── Models/
+└── Providers/AppServiceProvider.php
+database/
+├── data/sales-product-images.json
+├── migrations/
+└── seeders/
+lang/vi/validation.php
+public/products/
+├── mam-pet/
+└── uploads/
+routes/api.php
+tests/Feature/
+```
+
+`Api/Management` phục vụ web Admin hiện tại. Các controller catalog công khai và nhóm `Api/Admin` thuộc các phần đã có trong repo. `AppServiceProvider` khai báo quyền `manage-sales` cho admin/staff. Middleware `UseVietnamese` áp dụng thông báo validation tiếng Việt cho API.
+
+## Database
+
+| Bảng | Vai trò |
+| --- | --- |
+| `users`, `personal_access_tokens` | Tài khoản và token Sanctum |
+| `category`, `brands` | Danh mục, thương hiệu, xóa mềm |
+| `products` | Sản phẩm, SKU, giá, tồn kho, ảnh, trạng thái, deleted_at |
+| `orders` | Khách hàng, người tạo, phone, total_price, trạng thái, thời gian và request_key |
+| `orders_detail` | Sản phẩm trong đơn, số lượng, đơn giá và thành tiền |
+| `stocks` | Lịch sử kho từ các chức năng hiện có |
+
+Repo còn có các bảng nội dung và hạ tầng Laravel. Luồng bán hàng mới cập nhật `products.stock` trong transaction. Dùng migration trong repo để đồng bộ schema.
+
+## Xác thực
+
+| Phương thức | Endpoint | Chức năng |
+| --- | --- | --- |
+| POST | `/api/login` | Đăng nhập, trả user và token |
+| POST | `/api/register` | Đăng ký role customer |
+| POST | `/api/logout` | Thu hồi token hiện tại |
+| GET | `/api/user` | Lấy tài khoản của token |
+
+Login nhận `email`, `password`. Register nhận `name`, `email`, `password`, `password_confirmation`, với mật khẩu tối thiểu 8 ký tự. Login/register có giới hạn số lần gọi.
+
+Logout, lấy user và nhóm quản lý dùng header
+
+```http
+Authorization: Bearer <token>
+Accept: application/json
+```
+
+Nhóm `/api/management` còn kiểm tra role admin/staff.
+
+## API quản lý bán hàng
+
+| Phương thức | Endpoint | Chức năng |
+| --- | --- | --- |
+| GET | `/api/management/dashboard` | Thống kê, biểu đồ và cảnh báo kho |
+| GET/POST | `/api/management/products` | Danh sách và thêm sản phẩm |
+| GET/PUT/DELETE | `/api/management/products/{id}` | Xem, sửa, xóa mềm |
+| GET | `/api/management/products/trashed` | Sản phẩm đã xóa mềm |
+| PATCH | `/api/management/products/{id}/restore` | Khôi phục |
+| DELETE | `/api/management/products/{id}/force` | Xóa vĩnh viễn |
+| GET/POST | `/api/management/categories` | Danh sách và thêm danh mục |
+| GET/PUT/DELETE | `/api/management/categories/{id}` | Xem, sửa, xóa danh mục |
+| GET/POST | `/api/management/orders` | Danh sách và tạo đơn |
+| GET | `/api/management/orders/{id}` | Chi tiết đơn |
+| POST | `/api/management/orders/{id}/pay` | Ghi nhận thanh toán |
+| POST | `/api/management/orders/{id}/cancel` | Hủy và hoàn kho |
+
+Danh sách sản phẩm, thùng rác và đơn dùng `page`, 10 bản ghi mỗi trang. Sản phẩm hỗ trợ `search` theo tên/SKU, `category_id`, `status`. Thùng rác hỗ trợ tìm tên/SKU. Đơn hỗ trợ `search` theo tên khách và `status`.
+
+### Dữ liệu sản phẩm và ảnh
+
+Các trường chính gồm `name`, `sku`, `category_id`, `price`, `stock` và `status` nhận `active` hoặc `inactive`.
+
+Ảnh tải lên dùng trường `image_file`, định dạng JPG/PNG/WebP, tối đa 5 MB. Khi sửa kèm ảnh, client gửi POST dạng multipart đến `/api/management/products/{id}` với `_method=PUT`.
+
+Ảnh nằm tại `public/products/uploads/{uuid}/`. Backend lưu đường dẫn trong trường `image`, còn giao diện hiển thị tên file. Lưu thất bại sẽ dọn file vừa tải. Cập nhật thiếu file mới giữ ảnh hiện tại.
+
+Ảnh mẫu đã nằm trong `public/products/mam-pet/`. Nguồn ảnh và ánh xạ SKU được ghi tại `database/data/sales-product-images.json`. Ảnh tải lên được Git bỏ qua, nên khi chuyển database sang máy khác cần sao chép cả các file tương ứng.
+
+### Ví dụ tạo đơn
+
+```json
+{
+  "customer_name": "Khách demo",
+  "customer_phone": "0901234567",
+  "request_key": "9d513aae-540c-4ad9-9eba-ff8f834ef890",
+  "items": [
+    { "product_id": 1, "quantity": 2 }
+  ]
+}
+```
+
+Chọn ID và số lượng phù hợp với sản phẩm trong database. Backend lấy giá từ database để tính tổng. Web gửi cùng `request_key` khi cần thử lại yêu cầu chưa nhận được phản hồi.
+
+## Quy tắc nghiệp vụ
+
+- Tạo đơn chạy trong transaction, khóa người tạo và các dòng sản phẩm, kiểm tra toàn bộ tồn kho trước khi tạo đơn và trừ kho.
+- Sản phẩm thiếu hàng, ngừng bán hoặc đã xóa trả 422. Toàn bộ đơn được rollback.
+- Đơn mới là `pending`. Chỉ đơn pending được ghi nhận thanh toán thành `paid`.
+- Hủy đơn pending/paid chuyển thành `cancelled`, hoàn kho một lần. Hủy lại trả 409.
+- Doanh thu và top sản phẩm tính từ đơn paid. Biểu đồ 7 ngày dùng ngày tạo đơn.
+- Cảnh báo kho lấy sản phẩm active có tồn từ 0 đến 5.
+- Sản phẩm có chi tiết đơn bị chặn xóa mềm với 409.
+- Xóa vĩnh viễn chỉ áp dụng cho sản phẩm đã xóa mềm, không có chi tiết đơn hay lịch sử kho.
+- Khôi phục yêu cầu danh mục và thương hiệu còn tồn tại.
+- Danh mục có sản phẩm hoặc danh mục con bị chặn xóa với 409.
+
+## Kiểm thử
+
+```powershell
+php artisan test --compact
+```
+
+PHPUnit dùng SQLite trong bộ nhớ theo `phpunit.xml`. Các bài kiểm thử bao phủ API hiện có cùng xác thực, CRUD, tải ảnh, transaction tồn kho, gửi lại đơn, thanh toán, hủy, xóa mềm, khôi phục và xóa vĩnh viễn.
+
+Kết quả gần nhất trước khi tổng hợp tài liệu là **22 bài kiểm thử với 156 assertions** đều qua. Các luồng bán hàng và thu hồi sản phẩm cũng đã được thử với MySQL.
+
+## Xử lý lỗi
+
+| Hiện tượng | Kiểm tra |
+| --- | --- |
+| Unknown database | Tạo database, đối chiếu DB_DATABASE |
+| Connection refused | Bật MySQL, kiểm tra host/cổng |
+| HTTP 401 | Token thiếu hoặc không hợp lệ |
+| HTTP 403 | Role chưa có quyền manage-sales |
+| HTTP 422 | Đọc errors theo từng trường |
+| HTTP 409 | Kiểm tra ràng buộc đơn, kho, danh mục hoặc thương hiệu |
+| Upload ảnh thất bại | Định dạng/dung lượng ảnh và quyền ghi public/products/uploads |
+| Cấu hình cũ còn hiệu lực | Chạy `php artisan config:clear` |
