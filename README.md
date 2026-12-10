@@ -1,108 +1,68 @@
-# Quản lý bán hàng mini
+# Tìm shop thức ăn mèo gần bạn
 
-> Web Admin hiện đã triển khai bằng React trên Next.js, kết nối Laravel 12 và MySQL. Xem [hướng dẫn Admin](docs/ADMIN.md) để chạy, đăng nhập demo và xem API mới. Bản triển khai tích hợp schema hiện có của repo, dùng API quản trị bán hàng tại /api/management. Phần mô tả 5 bảng bên dưới là phác thảo ban đầu.
+Backend Laravel 12, API Sanctum và trang quản trị Blade. Trang quản trị dùng phiên đăng nhập Laravel.
 
-Đồ án demo — hệ thống quản lý bán hàng nhỏ bằng Laravel + ReactJS, mục đích qua môn báo cáo.
+## Chạy dự án
 
-## Tính năng
+Trong `backend/`, cài Composer dependencies nếu cần, tạo `.env` từ `.env.example`, đặt `APP_KEY` và cấu hình database. Sau đó chạy:
 
-- Đăng nhập / đăng ký (Laravel Sanctum)
-- Quản lý danh mục, sản phẩm (CRUD)
-- Tạo đơn hàng, tự động trừ tồn kho, hủy đơn hoàn kho
-- Dashboard: doanh thu, đơn hàng, top sản phẩm, cảnh báo sắp hết hàng
-
-## Công nghệ
-
-- Backend: Laravel 11+, MySQL, Laravel Sanctum
-- Frontend: React + Tailwind CSS, axios
-
-## Cấu trúc
-
-```
-backend/  (Laravel API)
-  database/migrations/        # 5 migration
-  app/Models/                 # Category, Product, Order, OrderItem
-  app/Http/Controllers/Api/   # Auth, Category, Product, Order, Dashboard
-  routes/api.php
-frontend/ (React + Vite)
-  src/pages/                  # Login, Dashboard, Products, Orders, CreateOrder
-  src/components/             # Sidebar, Topbar, StatCard, DataTable, Modal, Badge, Toast
-  src/api/                    # axios client (gửi kèm Bearer token)
-```
-
-## Database (5 bảng)
-
-- users: id, name, email, password, role (admin/staff)
-- categories: id, name
-- products: id, category_id, name, sku, price, stock, status
-- orders: id, user_id, customer_name, customer_phone, total, status (pending/paid/cancelled)
-- order_items: id, order_id, product_id, quantity, price, subtotal
-
-Quan hệ: Category 1–n Product, Order 1–n OrderItem, Order n–1 User, Product 1–n OrderItem.
-
-## API
-
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| POST | /api/register | Đăng ký |
-| POST | /api/login | Đăng nhập, trả token |
-| POST | /api/logout | Đăng xuất |
-| GET/POST | /api/categories | Danh sách / thêm danh mục |
-| GET/PUT/DELETE | /api/categories/{id} | Chi tiết / sửa / xóa danh mục |
-| GET/POST | /api/products | Danh sách / thêm sản phẩm |
-| GET/PUT/DELETE | /api/products/{id} | Chi tiết / sửa / xóa sản phẩm |
-| GET/POST | /api/orders | Danh sách / tạo đơn |
-| GET | /api/orders/{id} | Chi tiết đơn |
-| POST | /api/orders/{id}/cancel | Hủy đơn (hoàn kho) |
-| GET | /api/dashboard | Thống kê tổng quan |
-
-Tất cả endpoint (trừ register/login) yêu cầu header `Authorization: Bearer <token>`.
-
-## Cài đặt & chạy
-
-### Backend (Laravel)
-
-```bash
-composer require laravel/sanctum
-php artisan install:api   # Laravel 11+, tạo sẵn Sanctum
+```powershell
 php artisan migrate
+php artisan db:seed --class=ShopCategorySeeder
 php artisan serve
 ```
 
-### Frontend (React)
+Để tạo quản trị viên mới, đặt `SHOP_ADMIN_EMAIL` và `SHOP_ADMIN_PASSWORD` (ít nhất 12 ký tự) trong môi trường hoặc `.env`, rồi chạy `php artisan db:seed --class=AdminUserSeeder`. Seeder chỉ tạo tài khoản mới và giữ mật khẩu của admin đã có. Đăng nhập tại [trang quản trị](http://127.0.0.1:8000/admin/login).
 
-```bash
-npm install
-npm run dev
+## Quản trị và luồng duyệt
+
+- `/admin` hiển thị thống kê shop và tài khoản.
+- `/admin/shops` lọc trạng thái và cho phép duyệt, từ chối, tạm ẩn.
+- `/admin/users` lọc vai trò và cho phép khóa, mở khóa. Khóa tài khoản thu hồi token và chặn phiên đang có khi truy cập thao tác được bảo vệ.
+- Đăng ký công khai chỉ chấp nhận `shop` hoặc `customer`. Chủ shop chỉ sửa và xóa shop của mình. Shop mới luôn chờ duyệt.
+
+## API danh bạ shop
+
+Các route dưới đây ngoài đăng ký và đăng nhập dùng `Authorization: Bearer <token>`.
+
+| Phương thức | Endpoint | Quyền |
+| --- | --- | --- |
+| POST | `/api/register`, `/api/login` | Công khai |
+| GET | `/api/me` | Đã đăng nhập |
+| POST | `/api/logout` | Đã đăng nhập |
+| GET | `/api/my-shops` | Chủ shop |
+| POST | `/api/shops` | Chủ shop |
+| PUT, DELETE | `/api/shops/{id}` | Chủ shop sở hữu dữ liệu |
+| GET | `/api/admin/dashboard`, `/api/admin/shops?status=pending`, `/api/admin/users?role=shop` | Admin |
+| POST | `/api/admin/shops/{id}/approve`, `/reject`, `/suspend` | Admin |
+| POST | `/api/admin/users/{id}/ban`, `/unban` | Admin |
+
+## Dữ liệu
+
+Migration bổ sung hồ sơ shop, ảnh, đánh giá và yêu thích. Mỗi tài khoản có tối đa một đánh giá và một mục yêu thích cho cùng shop. Danh mục dùng bảng `category` hiện có để giữ khóa ngoại của sản phẩm cũ. Sản phẩm cũ có `shop_id` rỗng. Tên thương hiệu dạng văn bản dùng cột `brand_name` để giữ quan hệ `brand` hiện có. API bán hàng cũ vẫn có trong mã nguồn.
+
+
+Chạy kiểm thử trong `backend/` bằng `php artisan test`.
+
+## Tìm shop và dữ liệu demo
+
+Trong backend, chạy các lệnh sau nếu muốn dùng 6 shop mẫu quanh TP.HCM trong môi trường local:
+
+```powershell
+php artisan db:seed --class=ShopSeeder
+php artisan storage:link
 ```
 
-Đặt base URL của API trong axios client (mặc định `http://localhost:8000/api`).
+Chủ shop demo dùng shop@example.com với mật khẩu password, chỉ tạo trong môi trường local hoặc testing. Quản trị viên cấu hình riêng theo hướng dẫn ở trên.
 
-## Code mẫu backend đã viết sẵn (02–03/12/2026)
+- GET /api/shops/nearby?lat=10.775&lng=106.7&radius=5 nhận bán kính theo km và hỗ trợ open_now, category_id, min_rating, sort=rating.
+- GET /api/shops/{id}, GET /api/shops/{id}/reviews và GET /api/google-shops/{placeId} là API công khai.
+- Chủ shop quản lý sản phẩm tại GET/POST /api/my-shops/{id}/products và PUT/DELETE /api/products/{id}; tải ảnh qua POST /api/my-shops/{id}/images bằng trường image và xóa qua DELETE /api/shop-images/{id}.
+- Người dùng đăng nhập đánh giá qua POST /api/shops/{id}/reviews, xóa đánh giá qua DELETE /api/reviews/{id}, xem yêu thích qua GET /api/favorites và bật/tắt qua POST /api/shops/{id}/favorite.
+- Admin quản lý danh mục tại /admin/categories hoặc /api/admin/categories.
 
-Theo đúng phác thảo đã chốt: 5 bảng, API Laravel + Sanctum, 5 trang React.
-Chỉ việc copy file vào project, không cần viết lại từ đầu.
+Giờ mở cửa của shop nội bộ dùng múi giờ Asia/Ho_Chi_Minh. Google Places mặc định tắt. Để bật, đặt GOOGLE_PLACES_ENABLED=true và GOOGLE_PLACES_API_KEY trong .env của backend rồi xóa cache cấu hình nếu đang dùng. Google Places có tính phí. API gần vị trí dùng dữ liệu shop nội bộ khi Google bị tắt hoặc tạm thời không phản hồi. Kết quả Google không được ghi vào database.
 
-### Copy file vào đâu
+## App khách hàng
 
-| Thư mục này | Copy vào project Laravel |
-|---|---|
-| `migrations/` (5 file) | `database/migrations/` |
-| `app/Models/` (4 file) | `app/Models/` |
-| `app/Http/Controllers/Api/` (5 file) | `app/Http/Controllers/Api/` |
-| `routes/api.php` | `routes/api.php` (ghi đè hoặc ghép vào file hiện có) |
-
-Bảng `users` đã có sẵn trong Laravel — chỉ thêm cột `role` bằng migration
-`000005_add_role_to_users_table`. Nhớ thêm `'role'` vào `$fillable` của
-`App\Models\User` (mặc định đã có `HasApiTokens` nếu dùng Sanctum).
-
-React gọi API với header `Authorization: Bearer <token>` lấy từ `/api/login`.
-
-### Logic chính đã có sẵn
-
-- Tạo đơn chạy trong `DB::transaction`, khóa dòng sản phẩm (`lockForUpdate`)
-  rồi mới trừ kho — hết hàng thì báo 422, không tạo đơn dở dang.
-- Hủy đơn hoàn kho lại. Sản phẩm/danh mục đã có đơn thì không xóa được (409),
-  chuyển sang `inactive` thay vì xóa.
-- Dashboard: doanh thu đơn đã thanh toán, tổng số đơn, đơn chờ xử lý,
-  top 5 sản phẩm bán chạy, sản phẩm sắp hết hàng (tồn ≤ 5).
+Xem [hướng dẫn chạy app React Native](mobile/README.md) để tìm shop bằng bản đồ, lọc shop đang mở và xem chi tiết.

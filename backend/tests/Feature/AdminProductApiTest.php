@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Stock;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Fixtures\CatalogFixtureSeeder;
 use Tests\TestCase;
 
 class AdminProductApiTest extends TestCase
@@ -23,7 +24,7 @@ class AdminProductApiTest extends TestCase
 
     public function test_admin_can_create_list_update_and_restore_product(): void
     {
-        $this->seed();
+        $this->seed(CatalogFixtureSeeder::class);
         $this->authenticateAdmin();
         $sample = Product::firstOrFail();
         $payload = [
@@ -66,7 +67,7 @@ class AdminProductApiTest extends TestCase
 
     public function test_force_delete_preserves_product_referenced_by_order_or_stock(): void
     {
-        $this->seed();
+        $this->seed(CatalogFixtureSeeder::class);
         $this->authenticateAdmin();
         $product = Product::has('orderDetails')->firstOrFail();
         $url = "/api/admin/products/{$product->id}";

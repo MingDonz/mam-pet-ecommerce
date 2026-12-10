@@ -12,6 +12,7 @@ class ProductController extends Controller
     public function index(): AnonymousResourceCollection
     {
         $products = Product::with(['category:id,name,slug', 'brand:id,name'])
+            ->whereNull('shop_id')
             ->orderBy('id')
             ->paginate(12)
             ->withQueryString();

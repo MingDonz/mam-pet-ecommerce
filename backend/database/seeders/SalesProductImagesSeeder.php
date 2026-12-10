@@ -19,7 +19,9 @@ class SalesProductImagesSeeder extends Seeder
                     continue;
                 }
 
-                $product->image = $image['image'];
+                if (! $product->image) {
+                    $product->image = $image['image'];
+                }
                 // Chỉ đổi tên placeholder do seeder tạo. Giữ tên người dùng đã chỉnh sửa.
                 if ($product->name === $image['previous_name']) {
                     $product->name = $image['name'];

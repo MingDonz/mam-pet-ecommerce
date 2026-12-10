@@ -36,6 +36,7 @@ class CategoryRequest extends FormRequest
                 Rule::unique($table, 'slug')->ignore($id),
             ],
             'description' => ['nullable', 'string'],
+            'icon'        => ['nullable', 'string', 'max:255'],
             'image'       => ['nullable', 'string', 'max:255'],
             'sort_order'  => ['sometimes', 'integer', 'min:0'],
             'status'      => ['sometimes', 'boolean'],

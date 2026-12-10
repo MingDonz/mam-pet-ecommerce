@@ -14,7 +14,7 @@ class AuthController extends Controller
     {
         $data = $request->validate(['email' => 'required|email', 'password' => 'required|string']);
         $user = User::where('email', $data['email'])->first();
-        if (! $user || ! Hash::check($data['password'], $user->password)) {
+        if (! $user || $user->status !== 'active' || ! Hash::check($data['password'], $user->password)) {
             throw ValidationException::withMessages(['email' => 'Email hoặc mật khẩu chưa đúng.']);
         }
 
@@ -27,9 +27,11 @@ class AuthController extends Controller
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
+            'role' => 'sometimes|in:shop,customer',
+            'phone' => 'nullable|string|max:32',
         ]);
-        $user = User::create($data);
-        $user->forceFill(['role' => 'customer'])->save();
+        $user = new User(\Illuminate\Support\Arr::except($data, ['role']));
+        $user->forceFill(['role' => $data['role'] ?? 'customer'])->save();
 
         return response()->json(['user' => $user, 'token' => $user->createToken('customer')->plainTextToken], 201);
     }

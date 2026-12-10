@@ -13,6 +13,8 @@ class PublicCategoryResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
+            'icon' => $this->icon,
+            'sort_order' => $this->sort_order,
             'children' => self::collection($this->whenLoaded('children')),
         ];
     }

@@ -48,4 +48,8 @@ class Product extends Model
     {
         return $this->hasMany(Stock::class, 'product_id');
     }
+    public function shop(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Shop::class);
+    }
 }

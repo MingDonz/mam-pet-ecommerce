@@ -15,9 +15,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware(['auth:sanctum', 'role']);
 
-Route::prefix('management')->middleware(['auth:sanctum', 'can:manage-sales'])->group(function () {
+Route::prefix('management')->middleware(['auth:sanctum', 'role', 'can:manage-sales'])->group(function () {
     Route::get('/dashboard', DashboardController::class);
     Route::get('/products', [CatalogController::class, 'products']);
     Route::get('/products/trashed', [CatalogController::class, 'trashedProducts']);
@@ -41,7 +41,7 @@ Route::prefix('management')->middleware(['auth:sanctum', 'can:manage-sales'])->g
 
 Route::get('/user', function (Request $request) {
     return $request->user();
-})->middleware('auth:sanctum');
+})->middleware(['auth:sanctum', 'role']);
 
 // ----- CÔNG KHAI -----
 Route::get('/categories', [CategoryController::class, 'index']);
@@ -53,7 +53,7 @@ Route::get('/brands/{slug}', [BrandController::class, 'show']);
 Route::get('/products', [ProductController::class, 'index']);
 
 // ----- QUẢN TRỊ -----
-Route::prefix('admin')->group(function () {
+Route::prefix('admin')->middleware(['auth:sanctum', 'role:admin'])->group(function () {
     // Categories (Bài 1)
     Route::get('/categories/trashed', [AdminCategoryController::class, 'trashed']);
     Route::patch('/categories/{id}/restore', [AdminCategoryController::class, 'restore'])
@@ -70,7 +70,7 @@ Route::prefix('admin')->group(function () {
         ->whereNumber('id');
     Route::apiResource('brands', AdminBrandController::class);
 
-    Route::middleware(['auth:sanctum', 'can:manage-products'])->group(function () {
+    Route::middleware(['auth:sanctum', 'role', 'can:manage-products'])->group(function () {
         Route::get('/products/trashed', [AdminProductController::class, 'trashed']);
         Route::patch('/products/{id}/restore', [AdminProductController::class, 'restore'])
             ->whereNumber('id');
@@ -79,3 +79,18 @@ Route::prefix('admin')->group(function () {
         Route::apiResource('products', AdminProductController::class);
     });
 });
+
+Route::middleware(['auth:sanctum', 'role'])->get('/me', fn (Request $request) => $request->user());
+
+Route::middleware(['auth:sanctum', 'role:shop'])->group(function () {
+    Route::get('/my-shops', [\App\Http\Controllers\Api\ShopController::class, 'index']);
+    Route::post('/shops', [\App\Http\Controllers\Api\ShopController::class, 'store']);
+    Route::put('/shops/{id}', [\App\Http\Controllers\Api\ShopController::class, 'update'])->whereNumber('id');
+    Route::delete('/shops/{id}', [\App\Http\Controllers\Api\ShopController::class, 'destroy'])->whereNumber('id');
+});
+
+Route::prefix('admin')->middleware(['auth:sanctum', 'role:admin'])->group(function () {
+    require __DIR__.'/directory-admin.php';
+});
+
+require __DIR__.'/shop-features.php';

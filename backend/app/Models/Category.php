@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['parent_id', 'name', 'slug', 'description', 'image', 'sort_order', 'status'])]
+#[Fillable(['parent_id', 'name', 'slug', 'description', 'image', 'icon', 'sort_order', 'status'])]
 class Category extends Model
 {
     use SoftDeletes;
@@ -22,6 +22,7 @@ class Category extends Model
         'slug',
         'description',
         'image',
+        'icon',
         'sort_order',
         'status',
     ];
@@ -29,9 +30,9 @@ class Category extends Model
     protected function casts(): array
     {
         return [
-            'parent_id'  => 'integer',
+            'parent_id' => 'integer',
             'sort_order' => 'integer',
-            'status'     => 'integer',
+            'status' => 'integer',
         ];
     }
 
@@ -53,10 +54,5 @@ class Category extends Model
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'category_id');
-    }
-
-    public function promotions(): HasMany
-    {
-        return $this->hasMany(Promotion::class, 'category_id');
     }
 }

@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Măm Pet",
+    "slug": "mam-pet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mampet.discovery"
+    },
+    "android": {
+      "package": "com.mampet.discovery"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Cho phép Măm Pet dùng vị trí để tìm shop thức ăn mèo gần bạn."
+        }
+      ]
+    ]
+  }
+}

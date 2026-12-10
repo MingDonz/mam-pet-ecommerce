@@ -142,7 +142,7 @@ class CatalogController extends Controller
 
     public function saveCategory(Request $request, ?int $id = null)
     {
-        $data = $request->validate(['name' => 'required|string|max:100', 'status' => 'required|boolean']);
+        $data = $request->validate(['name' => 'required|string|max:100', 'status' => 'required|boolean', 'icon' => 'nullable|string|max:255', 'sort_order' => 'sometimes|integer|min:0|max:2147483647']);
         $category = $id ? Category::findOrFail($id) : new Category;
         if (! $id) {
             $category->fill(['slug' => Str::slug($data['name']).'-'.Str::lower(Str::random(8)), 'description' => '', 'image' => '']);

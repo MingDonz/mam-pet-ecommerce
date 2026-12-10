@@ -91,6 +91,10 @@ class ManagementSalesTest extends TestCase
         $this->postJson('/api/register', [
             'name' => 'Sen', 'email' => 'sen@example.test', 'password' => 'Password123!',
             'password_confirmation' => 'Password123!', 'role' => 'admin',
+        ])->assertUnprocessable()->assertJsonValidationErrors('role');
+        $this->postJson('/api/register', [
+            'name' => 'Sen', 'email' => 'sen@example.test', 'password' => 'Password123!',
+            'password_confirmation' => 'Password123!',
         ])->assertCreated()->assertJsonPath('user.role', 'customer');
         $this->postJson('/api/login', ['email' => 'sen@example.test', 'password' => 'wrong'])->assertUnprocessable();
         $this->postJson('/api/login', ['email' => 'sen@example.test', 'password' => 'Password123!'])->assertOk()->assertJsonStructure(['token', 'user']);

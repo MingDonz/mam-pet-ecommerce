@@ -26,6 +26,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
     ];
 
     /**
@@ -35,6 +36,7 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
+        'phone',
         'remember_token',
     ];
 
@@ -51,18 +53,14 @@ class User extends Authenticatable
         ];
     }
 
-    public function contacts(): HasMany
-    {
-        return $this->hasMany(Contact::class, 'user_id');
-    }
+    protected $attributes = ['status' => 'active'];
+
+    public function shops(): HasMany { return $this->hasMany(Shop::class); }
+    public function reviews(): HasMany { return $this->hasMany(Review::class); }
+    public function favorites(): HasMany { return $this->hasMany(Favorite::class); }
 
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class, 'user_id');
-    }
-
-    public function posts(): HasMany
-    {
-        return $this->hasMany(Post::class, 'user_id');
     }
 }
