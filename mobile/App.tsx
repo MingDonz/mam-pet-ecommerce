@@ -5,6 +5,7 @@ import { FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from
 import MapView, { Marker, type Region } from 'react-native-maps';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { errorText, nearby, shopKey, type Coordinates, type Shop } from './src/api';
+import { CatProfileScreen } from './src/cat-profile';
 import { Button, ShopSummary, StatusPanel } from './src/controls';
 import { ShopDetailScreen } from './src/shop-detail';
 import { colors, ui } from './src/theme';
@@ -13,7 +14,26 @@ const initialCenter = { latitude: 10.775, longitude: 106.7 };
 const regionAt = (center: Coordinates): Region => ({ ...center, latitudeDelta: 0.09, longitudeDelta: 0.09 });
 
 export default function App() {
-  return <SafeAreaProvider><DiscoveryScreen /></SafeAreaProvider>;
+  const [tab, setTab] = useState<'shops' | 'cats'>('shops');
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={ui.screen}>
+        <StatusBar style="dark" />
+        <View style={styles.tabBody}>
+          {tab === 'shops' ? <DiscoveryScreen /> : <CatProfileScreen />}
+        </View>
+        <View style={styles.tabBar} accessibilityRole="tablist">
+          <View style={styles.tabItem}>
+            <Button label="Khám phá shop" selected={tab === 'shops'} onPress={() => setTab('shops')} />
+          </View>
+          <View style={styles.tabItem}>
+            <Button label="Hồ sơ mèo" selected={tab === 'cats'} onPress={() => setTab('cats')} />
+          </View>
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
 }
 
 function DiscoveryScreen() {
@@ -104,8 +124,7 @@ function DiscoveryScreen() {
     text={openOnly ? 'Tắt bộ lọc để xem tất cả shop trong vùng.' : 'Di chuyển bản đồ và tìm ở khu vực khác.'} />;
 
   return (
-    <SafeAreaView style={ui.screen}>
-      <StatusBar style="dark" />
+    <View style={ui.screen}>
       <View style={styles.header}>
         <Text style={ui.heading} accessibilityRole="header">Tìm shop thức ăn mèo</Text>
         <Text style={ui.muted}>{centerLabel} · Bán kính 5 km</Text>
@@ -164,7 +183,7 @@ function DiscoveryScreen() {
         />
       )}
       {openedShop && <ShopDetailScreen key={shopKey(openedShop)} shop={openedShop} onClose={() => setOpenedShop(undefined)} />}
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -178,4 +197,10 @@ const styles = StyleSheet.create({
   resultCount: { paddingHorizontal: 16, paddingVertical: 10, color: colors.muted, fontSize: 14 },
   listItem: { backgroundColor: colors.white, borderBottomWidth: 1, borderColor: colors.line, padding: 16, gap: 8 },
   detailLink: { color: colors.accent, fontSize: 14, fontWeight: '700' },
+  tabBody: { flex: 1 },
+  tabBar: {
+    flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingVertical: 8,
+    backgroundColor: colors.white, borderTopWidth: 1, borderColor: colors.line,
+  },
+  tabItem: { flex: 1 },
 });
