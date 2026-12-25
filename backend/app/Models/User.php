@@ -55,6 +55,7 @@ class User extends Authenticatable
 
     protected $attributes = ['status' => 'active'];
 
+    public function cats(): HasMany { return $this->hasMany(Cat::class); }
     public function shops(): HasMany { return $this->hasMany(Shop::class); }
     public function reviews(): HasMany { return $this->hasMany(Review::class); }
     public function favorites(): HasMany { return $this->hasMany(Favorite::class); }
