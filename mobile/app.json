@@ -18,7 +18,8 @@
         {
           "locationWhenInUsePermission": "Cho phép Măm Pet dùng vị trí để tìm shop thức ăn mèo gần bạn."
         }
-      ]
+      ],
+      "expo-secure-store"
     ]
   }
 }

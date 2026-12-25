@@ -17,6 +17,7 @@ export type ReviewPage = {
   current_page: number;
   last_page: number;
   total: number;
+  average_rating?: number | null;
 };
 
 const TOKEN_KEY = 'mam-pet-token';

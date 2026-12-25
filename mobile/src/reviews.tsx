@@ -34,6 +34,7 @@ export function ReviewsSection({ shopId, shopName }: { shopId: number; shopName:
   const [page, setPage] = useState(1);
   const [lastPage, setLastPage] = useState(1);
   const [total, setTotal] = useState(0);
+  const [serverAverage, setServerAverage] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [session, setSession] = useState<{ token: string; user: SessionUser } | null>(null);
@@ -56,6 +57,7 @@ export function ReviewsSection({ shopId, shopName }: { shopId: number; shopName:
       setPage(result.current_page);
       setLastPage(result.last_page);
       setTotal(result.total);
+      setServerAverage(result.average_rating ?? null);
     } catch (failure) {
       setError(errorText(failure));
     } finally {
@@ -67,9 +69,10 @@ export function ReviewsSection({ shopId, shopName }: { shopId: number; shopName:
   useEffect(() => { loadSession().then(setSession).catch(() => setSession(null)); }, []);
 
   const average = useMemo(() => {
+    if (serverAverage !== null) return serverAverage;
     if (!reviews.length) return null;
     return reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
-  }, [reviews]);
+  }, [reviews, serverAverage]);
 
   const reviewPhotos = reviews
     .filter(review => review.photo_path)

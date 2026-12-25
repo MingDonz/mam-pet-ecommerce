@@ -12,7 +12,12 @@ class ShopInteractionController
 {
     public function reviews(int $id)
     {
-        return Shop::approved()->findOrFail($id)->reviews()->with('user:id,name')->latest()->paginate(20);
+        $shop = Shop::approved()->withAvg('reviews', 'rating')->findOrFail($id);
+        $page = $shop->reviews()->with('user:id,name')->latest()->latest('id')->paginate(20);
+
+        return response()->json($page->toArray() + [
+            'average_rating' => $shop->reviews_avg_rating === null ? null : round((float) $shop->reviews_avg_rating, 2),
+        ]);
     }
 
     public function review(Request $request, int $id)
@@ -23,7 +28,7 @@ class ShopInteractionController
             'photo' => 'nullable|image|max:5120',
         ]);
         $shop = Shop::approved()->findOrFail($id);
-        abort_if($shop->user_id === $request->user()->id, 403);
+        abort_if($shop->user_id === $request->user()->id, 403, 'Chủ shop không thể tự đánh giá shop của mình.');
 
         $review = Review::firstOrNew(['shop_id' => $id, 'user_id' => $request->user()->id]);
         $review->rating = $data['rating'];
