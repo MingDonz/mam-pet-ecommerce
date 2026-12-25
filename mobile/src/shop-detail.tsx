@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Image, Linking, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { detail, errorText, photoUrl, type Shop, type ShopDetail } from './api';
+import { detail, errorText, type Shop, type ShopDetail } from './api';
+import { PhotoGallery } from './photo-gallery';
+import { ReviewsSection } from './reviews';
 import { Button, ShopSummary, StatusPanel } from './controls';
 import { colors, ui } from './theme';
 
@@ -49,13 +51,7 @@ export function ShopDetailScreen({ shop, onClose }: { shop: Shop; onClose: () =>
                 <Button label="Gọi shop" onPress={() => openLink('tel:' + data.phone?.replace(/[^+0-9]/g, ''))} />}
             </View>
             {!!linkError && <Text accessibilityLiveRegion="polite" style={ui.muted}>{linkError}</Text>}
-            {!!data.images?.length && <View style={styles.section}>
-              <Text accessibilityRole="header" style={ui.title}>Ảnh cửa hàng</Text>
-              <ScrollView horizontal contentContainerStyle={styles.photos}>
-                {data.images.map(image => <Image key={image.id} source={{ uri: photoUrl(image.path) }}
-                  style={styles.image} accessibilityLabel={'Ảnh cửa hàng ' + shop.name} />)}
-              </ScrollView>
-            </View>}
+            {!!data.images?.length && <PhotoGallery title="Ảnh cửa hàng" photos={data.images} />}
             {shop.verified && <>
               <View style={styles.section}>
                 <Text accessibilityRole="header" style={ui.title}>Sản phẩm</Text>
@@ -66,14 +62,7 @@ export function ShopDetailScreen({ shop, onClose }: { shop: Shop; onClose: () =>
                     {' · '}{product.stock > 0 ? 'Còn hàng' : 'Hết hàng'}</Text>
                 </View>)}
               </View>
-              <View style={styles.section}>
-                <Text accessibilityRole="header" style={ui.title}>Đánh giá</Text>
-                {!data.reviews?.length && <Text style={ui.muted}>Chưa có đánh giá.</Text>}
-                {data.reviews?.map(review => <View key={review.id} style={styles.item}>
-                  <Text style={ui.text}>{review.rating}/5</Text>
-                  {!!review.comment && <Text style={ui.muted}>{review.comment}</Text>}
-                </View>)}
-              </View>
+              <ReviewsSection shopId={Number(shop.id)} shopName={shop.name} />
             </>}
           </>}
         </ScrollView>
@@ -89,6 +78,4 @@ const styles = StyleSheet.create({
   actions: { flexWrap: 'wrap' },
   section: { gap: 8, borderTopWidth: 1, borderColor: colors.line, paddingTop: 12 },
   item: { paddingVertical: 8, gap: 2 },
-  photos: { gap: 8 },
-  image: { width: 208, height: 144, borderRadius: 8, backgroundColor: colors.map },
 });

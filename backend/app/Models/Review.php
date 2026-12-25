@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Review extends Model
 {
-    protected $fillable = ['shop_id', 'user_id', 'rating', 'comment'];
+    protected $fillable = ['shop_id', 'user_id', 'rating', 'comment', 'photo_path'];
     protected $casts = ['rating' => 'integer'];
 
     public function shop() { return $this->belongsTo(Shop::class); }
