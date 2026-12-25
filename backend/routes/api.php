@@ -94,3 +94,4 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:admin'])->group(functi
 });
 
 require __DIR__.'/shop-features.php';
+require __DIR__.'/cat-care.php';
